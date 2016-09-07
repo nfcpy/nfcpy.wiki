@@ -1,0 +1,2 @@
+An NFC reader such as the Adafruit PN532 breakout board can be easily connected to a Raspberry Pi via UART or through  a USB to Serial converter if the UART is used for something else. Both ways it works pretty fine except that with the USB converter there was occasional reports that repeated invocations of programs, like examples/tagtool.py, sometimes worked and sometimes failed. Hunting down this issue brought some interesting observation about the USB core driver/hardware of the Raspberry Pi.
+
