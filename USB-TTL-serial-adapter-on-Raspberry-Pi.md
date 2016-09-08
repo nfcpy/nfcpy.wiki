@@ -11,9 +11,7 @@ An NFC reader such as the Adafruit PN532 breakout board can be easily connected 
     for count in range(500):
         wait = float(count) / 100
         time.sleep(wait)
-        
         tty = serial.Serial(port, baudrate=115200, timeout=2.0)
         t0 = time.time(); tty.write("echo"); tty.read(4); t1 = time.time()
-        
         print("{:.2f} sec close to open, {:6.1f} ms to echo".format(wait, (t1-t0)*1000))
 
