@@ -10,7 +10,10 @@ An NFC reader such as the Adafruit PN532 breakout board can be easily connected 
         wait = float(count) / 100
         time.sleep(wait)
         with serial.Serial(port, baudrate=115200, timeout=2.0) as tty:
-            t0 = time.time(); assert tty.read(tty.write(echo)) == echo; t1 = time.time()
+            t0 = time.time()
+            assert tty.write(echo) == len(echo)
+            assert tty.read(len(echo)) == echo
+            t1 = time.time()
         print("{:.2f} sec close to open, {:6.1f} ms to echo".format(wait, (t1-t0)*1000))
 
 The script gradually increases the wait time between the serial port close and open calls and measures the time from send to receive. The output gets interesting when the wait time comes across the first second where there is suddenly a quite excessive turnaround time for the "echo" string.
@@ -52,7 +55,7 @@ And this goes on. There is one good second followed by one bad second (actually 
     ID 067b:2303 Prolific Technology, Inc. PL2303 Serial Port
     ID 0403:6001 Future Technology Devices International, Ltd FT232 USB-Serial (UART) IC
 
-With [libftdi](http://www.intra2net.com/en/developer/libftdi/) there is an alternative way to talk to the FT232 adapter and [pylibftdi](https://pypi.python.org/pypi/pylibftdi) provides a Python module for it.
+With [libftdi](http://www.intra2net.com/en/developer/libftdi/) there is an alternative way to talk to the FT232 adapter and [pylibftdi](https://pypi.python.org/pypi/pylibftdi) provides a Python module for it. With libftdi the read() call returns immediately with whatever is yet in the receive buffer, thus there needs to be some delay between write and read(). Running the script below shows just a constant delay time for all the 500 iterations.
 
     import pylibftdi
     import time
@@ -64,5 +67,24 @@ With [libftdi](http://www.intra2net.com/en/developer/libftdi/) there is an alter
         time.sleep(wait)
         with pylibftdi.Device() as dev:
             dev.bitrate = 115200
-            t0 = time.time(); assert dev.read(dev.write(echo)) == echo; t1 = time.time()
+            t0 = time.time()
+            assert dev.write(echo) == len(echo)
+            time.sleep(0.01)
+            assert dev.read(len(echo)) == echo
+            t1 = time.time()
         print("{:.2f} sec close to open, {:6.1f} ms to echo".format(wait, (t1-t0)*1000))
+
+Looking at the USB traffic while the libftdi script is running shows that there is exactly one URB submitted on the bulk output and one submitted on bulk input to get the rx data.
+
+    pi@mico ~ $ sudo su
+    root@mico:/home/pi# modprobe usbmon
+    root@mico:/home/pi# lsusb
+    Bus 001 Device 010: ID 0403:6001 Future Technology Devices International, Ltd FT232 USB-Serial (UART) IC
+    root@mico:/home/pi# cat /sys/kernel/debug/usb/usbmon/1u | egrep "B.:1:010:"
+    ...
+    b19e5700 2377186216 S Bo:1:010:2 -115 4 = 6563686f
+    b19e5700 2377186414 C Bo:1:010:2 0 4 >
+    b19e5700 2377196701 S Bi:1:010:1 -115 4096 <
+    b19e5700 2377196910 C Bi:1:010:1 0 6 = 01606563 686f
+    ...
+
