@@ -28,3 +28,30 @@ The script gradually increases the wait time between the serial port close and o
     1.06 sec close to open,    1.2 ms to echo
     1.07 sec close to open,  973.5 ms to echo
     1.08 sec close to open,  963.1 ms to echo
+
+The echo time then continuously decreases until about the third second where it's all back to normal.
+
+    1.99 sec close to open,   52.2 ms to echo
+    2.00 sec close to open,   43.3 ms to echo
+    2.01 sec close to open,   32.8 ms to echo
+    2.02 sec close to open,   22.5 ms to echo
+    2.03 sec close to open,   12.2 ms to echo
+    2.04 sec close to open,    3.2 ms to echo
+    2.05 sec close to open,    1.2 ms to echo
+    2.06 sec close to open,    1.2 ms to echo
+
+Now it requires a good deal of coffee to kill the time until it gets to the third second where the mess starts again.
+
+    3.04 sec close to open,    1.2 ms to echo
+    3.05 sec close to open,    1.1 ms to echo
+    3.06 sec close to open,    1.1 ms to echo
+    3.07 sec close to open, 1020.3 ms to echo
+    3.08 sec close to open, 1009.7 ms to echo
+    3.09 sec close to open, 1000.1 ms to echo
+
+And this goes on. There is one good second followed by one bad second (actually some milliseconds more) and then again. Running the same experiment with a Linux PC and of course the same adapter produces just a boring sequence of short echo times - as expected. The three different adapters shown below tested on Raspberry Pi 2 and 3 exhibit the same behaviour.
+
+    ID 10c4:ea60 Cygnal Integrated Products, Inc. CP210x UART Bridge / myAVR mySmartUSB light
+    ID 067b:2303 Prolific Technology, Inc. PL2303 Serial Port
+    ID 0403:6001 Future Technology Devices International, Ltd FT232 USB-Serial (UART) IC
+
