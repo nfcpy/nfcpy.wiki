@@ -80,6 +80,7 @@ Looking at the USB traffic while the libftdi script is running shows that there 
     root@mico:/home/pi# modprobe usbmon
     root@mico:/home/pi# lsusb
     Bus 001 Device 010: ID 0403:6001 Future Technology Devices International, Ltd FT232 USB-Serial (UART) IC
+    ...
     root@mico:/home/pi# cat /sys/kernel/debug/usb/usbmon/1u | egrep "B.:1:010:"
     ...
     b19e5700 2377186216 S Bo:1:010:2 -115 4 = 6563686f
