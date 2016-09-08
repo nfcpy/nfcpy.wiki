@@ -1,4 +1,4 @@
-An NFC reader such as the Adafruit PN532 breakout board can be easily connected to a Raspberry Pi via the Pi's UART or a USB TTL serial adapter (FTDI and others). Both work fine but there's one surprising difference when using a USB adapter. The time delta between closing the serial port and a next open influences the read time for the first call. This can be reproduced with a serial loopback device (TXD connected to RXD) and a little Python script.
+An NFC reader such as the Adafruit PN532 breakout board can be easily connected to a Raspberry Pi via the Pi's UART or a USB TTL serial adapter (FTDI and others). Both work fine but there's a surprising difference when using a USB adapter. The time delta between closing the serial port and a next open influences the read time for the first call. This can be reproduced with a serial loopback device (TX connected to RX) and a little Python script.
 
     import serial
     import time
