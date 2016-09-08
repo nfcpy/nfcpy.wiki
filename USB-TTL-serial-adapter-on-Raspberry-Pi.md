@@ -4,16 +4,13 @@ An NFC reader such as the Adafruit PN532 breakout board can be easily connected 
     import time
     
     port = "/dev/ttyUSB0"  # for the first adapter
+    echo = "echo"
     
     for count in range(500):
         wait = float(count) / 100
         time.sleep(wait)
-        tty = serial.Serial(port, baudrate=115200, timeout=2.0)
-        t0 = time.time()
-        assert tty.write("echo") == 4
-        assert tty.read(4) == "echo"
-        t1 = time.time()
-        tty.close()
+        with serial.Serial(port, baudrate=115200, timeout=2.0) as tty:
+            t0 = time.time(); assert tty.read(tty.write(echo)) == echo; t1 = time.time()
         print("{:.2f} sec close to open, {:6.1f} ms to echo".format(wait, (t1-t0)*1000))
 
 The script gradually increases the wait time between the serial port close and open calls and measures the time from send to receive. The output gets interesting when the wait time comes across the first second where there is suddenly a quite excessive turnaround time for the "echo" string.
@@ -55,3 +52,17 @@ And this goes on. There is one good second followed by one bad second (actually 
     ID 067b:2303 Prolific Technology, Inc. PL2303 Serial Port
     ID 0403:6001 Future Technology Devices International, Ltd FT232 USB-Serial (UART) IC
 
+With [libftdi](http://www.intra2net.com/en/developer/libftdi/) there is an alternative way to talk to the FT232 adapter and [pylibftdi](https://pypi.python.org/pypi/pylibftdi) provides a Python module for it.
+
+    import pylibftdi
+    import time
+
+    echo = "echo"
+
+    for count in range(500):
+        wait = float(count) / 100
+        time.sleep(wait)
+        with pylibftdi.Device() as dev:
+            dev.bitrate = 115200
+            t0 = time.time(); assert dev.read(dev.write(echo)) == echo; t1 = time.time()
+        print("{:.2f} sec close to open, {:6.1f} ms to echo".format(wait, (t1-t0)*1000))
