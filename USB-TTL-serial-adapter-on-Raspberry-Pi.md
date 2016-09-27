@@ -55,7 +55,7 @@ And this goes on. There is one good second followed by one bad second (actually 
     ID 067b:2303 Prolific Technology, Inc. PL2303 Serial Port
     ID 0403:6001 Future Technology Devices International, Ltd FT232 USB-Serial (UART) IC
 
-With [libftdi](http://www.intra2net.com/en/developer/libftdi/) there is an alternative way to talk to the FT232 adapter and [pylibftdi](https://pypi.python.org/pypi/pylibftdi) provides a Python module for it. With libftdi the read() call returns immediately with whatever is yet in the receive buffer, thus there needs to be some delay between write() and read(). Running the script below shows just a constant delay time for all the 500 iterations.
+With [libftdi](http://www.intra2net.com/en/developer/libftdi/) there is an alternative way to talk to the FT232 adapter and [pylibftdi](https://pypi.python.org/pypi/pylibftdi) provides a Python module for it. The libftdi read() call returns immediately with whatever is yet in the receive buffer, thus there needs to be some delay between write() and read(). Running the script below shows just a constant delay time for all the 500 iterations.
 
     import pylibftdi
     import time
