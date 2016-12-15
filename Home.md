@@ -1,3 +1,3 @@
 Welcome to the nfcpy wiki! This is a place for unsorted observations and hints about using nfcpy with specific hardware constellations or application scenarios. It started off with the need to document an [[issue with Serial USB converters on Raspberry Pi|USB-TTL-serial-adapter-on-Raspberry-Pi]].
 
-The nfcpy stack supports quite a number of contact-less readers and tags plus peer-to-peer with other devices. Testing all that stuff is time-consuming and also difficult to automate because much of nfcpy is controlling external hardware. The [[test strategy and volunteers page|TestStrategyAndVolunteers]] is an attempt to organize this.
+The nfcpy stack supports quite a number of contact-less readers and tags plus peer-to-peer with other devices. Testing all that stuff is time-consuming and also difficult to automate because much of nfcpy is controlling external hardware. The [[test strategy and volunteers page|Test-strategy-and-volunteers]] is an attempt to organize this.
